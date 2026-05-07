@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "title": "Executive Market Overview",
+    "subtitle": "Q2 2026 — Global Equity Markets",
+    "lastUpdated": "2026-05-03T09:00:00Z",
+    "currency": "USD",
+    "benchmark": "S&P 500"
+  },
+  "kpis": [
+    { "id": "market_cap", "label": "Total Market Cap", "value": 48.7, "unit": "T", "change": 2.34, "trend": "up", "sparkline": [44.1, 45.3, 44.8, 46.2, 47.0, 46.5, 48.7] },
+    { "id": "volume", "label": "Avg Daily Volume", "value": 12.4, "unit": "B", "change": -0.87, "trend": "down", "sparkline": [13.2, 12.9, 13.1, 12.7, 12.5, 12.6, 12.4] },
+    { "id": "pe_ratio", "label": "Blended P/E Ratio", "value": 21.3, "unit": "x", "change": 0.45, "trend": "up", "sparkline": [20.1, 20.4, 20.8, 21.0, 20.9, 21.1, 21.3] },
+    { "id": "volatility", "label": "VIX Index", "value": 18.6, "unit": "", "change": -1.20, "trend": "down", "sparkline": [22.1, 21.4, 20.8, 19.9, 19.2, 18.9, 18.6] },
+    { "id": "yield", "label": "10Y Treasury Yield", "value": 4.28, "unit": "%", "change": 0.06, "trend": "up", "sparkline": [4.10, 4.15, 4.18, 4.22, 4.25, 4.26, 4.28] },
+    { "id": "dxy", "label": "DXY Dollar Index", "value": 104.2, "unit": "", "change": -0.32, "trend": "down", "sparkline": [105.1, 104.9, 104.7, 104.5, 104.3, 104.4, 104.2] }
+  ],
+  "sectors": [
+    { "name": "Technology", "weight": 28.4, "return": 12.3, "color": "#6366f1" },
+    { "name": "Healthcare", "weight": 13.2, "return": 4.7, "color": "#22d3ee" },
+    { "name": "Financials", "weight": 12.8, "return": 7.1, "color": "#f59e0b" },
+    { "name": "Consumer Disc.", "weight": 10.5, "return": -2.4, "color": "#ec4899" },
+    { "name": "Industrials", "weight": 8.9, "return": 5.8, "color": "#10b981" },
+    { "name": "Energy", "weight": 7.6, "return": -4.1, "color": "#f97316" },
+    { "name": "Utilities", "weight": 5.2, "return": 1.2, "color": "#8b5cf6" },
+    { "name": "Materials", "weight": 4.8, "return": 3.4, "color": "#06b6d4" },
+    { "name": "Real Estate", "weight": 4.6, "return": -1.8, "color": "#ef4444" },
+    { "name": "Comm. Services", "weight": 4.0, "return": 9.2, "color": "#84cc16" }
+  ],
+  "healthDistribution": [
+    { "label": "Strong Buy", "count": 187, "color": "#10b981" },
+    { "label": "Buy", "count": 312, "color": "#6366f1" },
+    { "label": "Hold", "count": 428, "color": "#f59e0b" },
+    { "label": "Sell", "count": 143, "color": "#f97316" },
+    { "label": "Strong Sell", "count": 67, "color": "#ef4444" }
+  ],
+  "topCompanies": [
+    { "ticker": "NVDA", "name": "NVIDIA Corp", "sector": "Technology", "return": 38.4, "marketCap": 2.8 },
+    { "ticker": "META", "name": "Meta Platforms", "sector": "Comm. Services", "return": 29.7, "marketCap": 1.4 },
+    { "ticker": "AVGO", "name": "Broadcom Inc", "sector": "Technology", "return": 24.1, "marketCap": 0.9 },
+    { "ticker": "GE", "name": "GE Aerospace", "sector": "Industrials", "return": 21.8, "marketCap": 0.2 },
+    { "ticker": "LLY", "name": "Eli Lilly", "sector": "Healthcare", "return": 19.3, "marketCap": 0.8 },
+    { "ticker": "JPM", "name": "JPMorgan Chase", "sector": "Financials", "return": 17.6, "marketCap": 0.7 },
+    { "ticker": "MSFT", "name": "Microsoft Corp", "sector": "Technology", "return": 15.2, "marketCap": 3.1 }
+  ],
+  "bottomCompanies": [
+    { "ticker": "INTC", "name": "Intel Corp", "sector": "Technology", "return": -28.4, "marketCap": 0.1 },
+    { "ticker": "PFE", "name": "Pfizer Inc", "sector": "Healthcare", "return": -19.7, "marketCap": 0.2 },
+    { "ticker": "CVS", "name": "CVS Health", "sector": "Healthcare", "return": -16.3, "marketCap": 0.1 },
+    { "ticker": "WBA", "name": "Walgreens Boots", "sector": "Consumer Disc.", "return": -14.8, "marketCap": 0.04 },
+    { "ticker": "MPW", "name": "Medical Prop Trust", "sector": "Real Estate", "return": -12.1, "marketCap": 0.03 },
+    { "ticker": "XOM", "name": "Exxon Mobil", "sector": "Energy", "return": -9.4, "marketCap": 0.5 },
+    { "ticker": "T", "name": "AT&T Inc", "sector": "Comm. Services", "return": -7.2, "marketCap": 0.1 }
+  ],
+  "heatmap": {
+    "rows": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    "cols": ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6", "Week 7", "Week 8"],
+    "data": [
+      [1.2, -0.4, 0.8, 2.1, -1.3, 0.5, 1.8, -0.2],
+      [-0.6, 1.4, -0.9, 0.3, 1.7, -0.8, 0.4, 1.1],
+      [0.9, 0.2, 1.5, -1.1, 0.6, 2.3, -0.5, 0.7],
+      [-1.4, 0.7, -0.3, 1.9, -0.7, 0.1, 1.3, -0.9],
+      [0.4, -1.2, 1.1, 0.5, 2.4, -0.6, 0.9, 1.6]
+    ]
+  },
+  "trendData": {
+    "labels": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "datasets": [
+      { "label": "S&P 500", "data": [100, 103.2, 101.8, 106.4, 109.1, 107.3, 112.8, 115.4, 113.2, 118.7, 121.3, 124.6], "color": "#6366f1" },
+      { "label": "NASDAQ", "data": [100, 105.1, 102.4, 109.8, 114.2, 111.6, 119.3, 123.7, 120.1, 127.4, 132.8, 138.2], "color": "#22d3ee" },
+      { "label": "DOW", "data": [100, 101.8, 100.9, 104.2, 106.8, 105.4, 108.9, 111.2, 109.7, 113.4, 115.8, 118.1], "color": "#f59e0b" }
+    ]
+  }
+}

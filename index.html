@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Executive Market Overview — Bloomberg Style Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="app-layout" id="appLayout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">📊</div>
+      <div class="sidebar-logo-text">MarketPulse<span>Executive Suite</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">Overview</div>
+      <div class="nav-item active" data-section="overview">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </div>
+      <div class="nav-item" data-section="markets">
+        <span class="nav-icon">📈</span><span class="nav-label">Markets</span>
+        <span class="nav-badge">Live</span>
+      </div>
+      <div class="nav-item" data-section="sectors">
+        <span class="nav-icon">🥧</span><span class="nav-label">Sectors</span>
+      </div>
+      <div class="sidebar-section-title">Analytics</div>
+      <div class="nav-item" data-section="companies">
+        <span class="nav-icon">🏢</span><span class="nav-label">Companies</span>
+      </div>
+      <div class="nav-item" data-section="heatmap">
+        <span class="nav-icon">🔥</span><span class="nav-label">Heatmap</span>
+      </div>
+      <div class="nav-item" data-section="trends">
+        <span class="nav-icon">📉</span><span class="nav-label">Trends</span>
+      </div>
+      <div class="sidebar-section-title">Tools</div>
+      <div class="nav-item" id="navUpload">
+        <span class="nav-icon">📂</span><span class="nav-label">Import Data</span>
+      </div>
+      <div class="nav-item" id="navExport">
+        <span class="nav-icon">💾</span><span class="nav-label">Export</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="nav-item" id="navSettings">
+        <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content" id="mainContent">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <button class="navbar-toggle" id="sidebarToggle" title="Toggle sidebar">☰</button>
+      <div>
+        <div class="navbar-title" id="navTitle">Executive Market Overview</div>
+        <div class="navbar-subtitle" id="navSubtitle">Q2 2026 — Global Equity Markets &nbsp;<span class="live-dot"></span>&nbsp; Live</div>
+      </div>
+      <div class="navbar-filters" id="navbarFilters">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search ticker, sector…"/>
+        </div>
+        <select class="filter-select" id="filterPeriod">
+          <option value="ytd">YTD</option>
+          <option value="1m">1 Month</option>
+          <option value="3m">3 Months</option>
+          <option value="6m">6 Months</option>
+          <option value="1y">1 Year</option>
+        </select>
+        <select class="filter-select" id="filterSector">
+          <option value="all">All Sectors</option>
+          <option value="Technology">Technology</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Financials">Financials</option>
+          <option value="Energy">Energy</option>
+          <option value="Industrials">Industrials</option>
+        </select>
+        <div class="recording-badge" id="recordingBadge">
+          <span class="rec-dot"></span> REC
+        </div>
+        <button class="btn btn-ghost" id="btnSnapshot" title="Download PNG snapshot">📷</button>
+        <button class="btn btn-ghost" id="btnRecord" title="Screen record">⏺</button>
+        <button class="btn btn-ghost" id="btnPDF" title="Export PDF">📄</button>
+        <button class="btn btn-ghost" id="btnCSV" title="Export CSV">⬇</button>
+        <button class="btn btn-ghost" id="btnUpload" title="Upload data">📂</button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme"></button>
+      </div>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <main class="dashboard" id="dashboard">
+
+      <!-- SKELETON (shown during load) -->
+      <div id="skeletonLoader">
+        <div class="kpi-grid" style="margin-bottom:0">
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+          <div class="skeleton skeleton-kpi"></div>
+        </div>
+        <div class="charts-row" style="margin-top:20px">
+          <div class="skeleton skeleton-chart"></div>
+          <div class="skeleton skeleton-chart"></div>
+          <div class="skeleton skeleton-chart"></div>
+        </div>
+        <div class="charts-row-2" style="margin-top:20px">
+          <div class="skeleton skeleton-chart"></div>
+          <div class="skeleton skeleton-chart"></div>
+        </div>
+      </div>
+
+      <!-- REAL CONTENT (hidden until loaded) -->
+      <div id="dashContent" style="display:none;flex-direction:column;gap:20px">
+
+        <!-- KPI CARDS -->
+        <section id="kpiSection">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Key Performance Indicators</div>
+              <div class="section-subtitle">Real-time market metrics</div>
+            </div>
+            <span class="section-badge" id="lastUpdatedBadge">Updated just now</span>
+          </div>
+          <div class="kpi-grid" id="kpiGrid"></div>
+        </section>
+
+        <!-- ROW 1: Donut + Health + Trend -->
+        <div class="charts-row" id="row1">
+          <div class="card fade-in fade-in-delay-1">
+            <div class="card-body">
+              <div class="section-header">
+                <div>
+                  <div class="section-title">Sector Allocation</div>
+                  <div class="section-subtitle">Weight by market cap</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="section-badge">10 Sectors</span>
+                  <button class="card-dl-btn" onclick="downloadChart('sectorDonut','sector-allocation')" title="Download chart">⬇</button>
+                </div>
+              </div>
+              <canvas id="sectorDonut" height="220"></canvas>
+            </div>
+          </div>
+          <div class="card fade-in fade-in-delay-2">
+            <div class="card-body">
+              <div class="section-header">
+                <div>
+                  <div class="section-title">Analyst Ratings</div>
+                  <div class="section-subtitle">Coverage distribution</div>
+                </div>
+                <button class="card-dl-btn" onclick="downloadDiv('healthBars','analyst-ratings')" title="Download chart">⬇</button>
+              </div>
+              <div id="healthBars"></div>
+            </div>
+          </div>
+          <div class="card fade-in fade-in-delay-3">
+            <div class="card-body">
+              <div class="section-header">
+                <div>
+                  <div class="section-title">Index Performance</div>
+                  <div class="section-subtitle">Indexed to 100 (Jan)</div>
+                </div>
+                <button class="card-dl-btn" onclick="downloadChart('trendChart','index-performance')" title="Download chart">⬇</button>
+              </div>
+              <canvas id="trendChart" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Top + Bottom companies -->
+        <div class="charts-row-2" id="row2">
+          <div class="card fade-in fade-in-delay-4">
+            <div class="card-body">
+              <div class="section-header">
+                <div>
+                  <div class="section-title">🏆 Top Performers</div>
+                  <div class="section-subtitle">YTD return leaders</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="section-badge" style="color:var(--green);border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.1)">Gainers</span>
+                  <button class="card-dl-btn" onclick="downloadChart('topChart','top-performers')" title="Download chart">⬇</button>
+                </div>
+              </div>
+              <canvas id="topChart" height="200"></canvas>
+            </div>
+          </div>
+          <div class="card fade-in fade-in-delay-5">
+            <div class="card-body">
+              <div class="section-header">
+                <div>
+                  <div class="section-title">📉 Underperformers</div>
+                  <div class="section-subtitle">YTD return laggards</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="section-badge" style="color:var(--red);border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.1)">Losers</span>
+                  <button class="card-dl-btn" onclick="downloadChart('bottomChart','underperformers')" title="Download chart">⬇</button>
+                </div>
+              </div>
+              <canvas id="bottomChart" height="200"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Heatmap + Sector Returns -->
+        <div class="charts-row-3" id="row3">
+          <div class="card fade-in">
+            <div class="card-body">
+              <div class="section-header">
+                <div>
+                  <div class="section-title">Market Heatmap</div>
+                  <div class="section-subtitle">Daily returns by week</div>
+                </div>
+                <button class="card-dl-btn" onclick="downloadHeatmap()" title="Download chart">⬇</button>
+              </div>
+              <div id="heatmapContainer"></div>
+            </div>
+          </div>
+          <div class="card fade-in">
+            <div class="card-body">
+              <div class="section-header">
+                <div>
+                  <div class="section-title">Sector Returns</div>
+                  <div class="section-subtitle">YTD performance</div>
+                </div>
+                <button class="card-dl-btn" onclick="downloadChart('sectorReturnChart','sector-returns')" title="Download chart">⬇</button>
+              </div>
+              <canvas id="sectorReturnChart" height="280"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPANIES TABLE -->
+        <div class="card fade-in" id="companiesTable">
+          <div class="card-body">
+            <div class="section-header">
+              <div>
+                <div class="section-title">Companies Overview</div>
+                <div class="section-subtitle" id="tableSubtitle">Showing all companies</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <button class="card-dl-btn" onclick="downloadTableImage()" title="Download table as PNG">⬇ PNG</button>
+                <button class="btn btn-ghost" id="btnExportTableCSV">⬇ CSV</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="data-table" id="companiesDataTable">
+                <thead>
+                  <tr>
+                    <th>Ticker</th><th>Company</th><th>Sector</th>
+                    <th>YTD Return</th><th>Market Cap ($T)</th><th>Signal</th>
+                  </tr>
+                </thead>
+                <tbody id="companiesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end dashContent -->
+    </main>
+  </div><!-- end main-content -->
+</div><!-- end app-layout -->
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">📂 Import Data</span>
+      <button class="modal-close" id="closeUploadModal">✕</button>
+    </div>
+    <div class="upload-zone" id="uploadZone">
+      <div class="upload-icon">📁</div>
+      <p>Drop CSV or Excel file here</p>
+      <span>or click to browse — .csv, .xlsx, .xls supported</span>
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display:none"/>
+    </div>
+    <div id="uploadStatus" style="margin-top:12px;font-size:12px;color:var(--text-secondary)"></div>
+    <div style="margin-top:16px;font-size:11px;color:var(--text-muted)">
+      Expected columns: ticker, name, sector, return, marketCap
+    </div>
+  </div>
+</div>
+
+<!-- TOOLTIP -->
+<div class="custom-tooltip" id="tooltip"></div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
